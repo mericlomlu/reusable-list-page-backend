@@ -18,7 +18,7 @@ class RecordedBehaviorTest extends ApiIntegrationTest {
   record RecordedPage(String query, List<String> ids, long total, int page) {}
 
   @ParameterizedTest
-  @ValueSource(strings = {"components", "issues", "deployments"})
+  @ValueSource(strings = {"components", "issues", "deployments", "packages"})
   void everyRecordedQueryReturnsTheSamePage(String list) throws Exception {
     var recordedPages = JSON.readValue(golden(list), new TypeReference<List<RecordedPage>>() {});
     assertThat(recordedPages).isNotEmpty();
@@ -32,7 +32,7 @@ class RecordedBehaviorTest extends ApiIntegrationTest {
   }
 
   @ParameterizedTest
-  @ValueSource(strings = {"components", "issues"})
+  @ValueSource(strings = {"components", "issues", "packages"})
   void everyRecordKeepsItsContent(String list) throws Exception {
     var actual = getJson("/api/v1/" + list + "?pageSize=100").get("records");
 
