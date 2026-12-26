@@ -1,0 +1,30 @@
+spring:
+  application:
+    name: reusable-list-page-backend
+  config:
+    import: optional:file:.env[.properties]
+  datasource:
+    hikari:
+      minimum-idle: 0
+      maximum-pool-size: 5
+      idle-timeout: 10000
+      connection-timeout: 30000
+      read-only: true
+  mvc:
+    problemdetails:
+      enabled: true
+
+server:
+  port: ${PORT:8080}
+  shutdown: graceful
+  max-http-request-header-size: 32KB
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+
+springdoc:
+  swagger-ui:
+    path: /swagger
