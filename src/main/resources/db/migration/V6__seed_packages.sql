@@ -1,0 +1,20 @@
+insert into packages (id, name, description, version, latest_version, dependency_type, update_status, display_order)
+values
+  ('react', 'react', 'UI library used across every list page', '19.2.8', null, 'dependency', 'up-to-date', 1),
+  ('react-dom', 'react-dom', 'React''s renderer for the browser DOM', '19.2.8', null, 'dependency', 'up-to-date', 2),
+  ('next', 'next', 'App Router framework powering routing and Route Handlers', '16.3.3', null, 'dependency', 'up-to-date', 3),
+  ('next-themes', 'next-themes', 'Light, dark, and system theme switching', '0.4.6', '0.5.0', 'dependency', 'minor-update', 4),
+  ('base-ui-react', '@base-ui/react', 'Accessible primitives behind Popover, Sheet, and ToggleGroup', '1.7.0', '2.0.0', 'dependency', 'outdated', 5),
+  ('class-variance-authority', 'class-variance-authority', 'Variant styling for shadcn/ui components', '0.7.1', null, 'dependency', 'up-to-date', 6),
+  ('clsx', 'clsx', 'Conditional className composition used by cn()', '2.1.1', '3.0.0', 'dependency', 'outdated', 7),
+  ('shadcn', 'shadcn', 'CLI for adding and updating owned shadcn/ui primitives', '4.19.0', null, 'dependency', 'up-to-date', 8),
+  ('tailwind-merge', 'tailwind-merge', 'Resolves conflicting Tailwind utility classes in cn()', '3.6.0', null, 'dependency', 'up-to-date', 9),
+  ('tw-animate-css', 'tw-animate-css', 'Utility animation classes for motion-safe transitions', '1.4.0', '1.5.0', 'dependency', 'minor-update', 10),
+  ('biomejs-biome', '@biomejs/biome', 'Linting and formatting across the codebase', '2.4.2', null, 'devDependency', 'up-to-date', 11),
+  ('tailwindcss-postcss', '@tailwindcss/postcss', 'PostCSS plugin that compiles Tailwind CSS 4', '4.1.12', '4.2.0', 'devDependency', 'minor-update', 12),
+  ('types-node', '@types/node', 'Type definitions for the Node.js runtime', '20.14.10', '22.10.1', 'devDependency', 'outdated', 13),
+  ('types-react', '@types/react', 'Type definitions for React', '19.1.2', null, 'devDependency', 'up-to-date', 14),
+  ('types-react-dom', '@types/react-dom', 'Type definitions for react-dom', '19.1.2', null, 'devDependency', 'up-to-date', 15),
+  ('babel-plugin-react-compiler', 'babel-plugin-react-compiler', 'Enables the React Compiler''s automatic memoization', '1.0.0', '1.1.0', 'devDependency', 'minor-update', 16),
+  ('tailwindcss', 'tailwindcss', 'Utility-first styling with CSS-variable theme tokens', '4.1.12', '5.0.0', 'devDependency', 'outdated', 17),
+  ('typescript', 'typescript', 'Strict type-checking across the codebase', '5.6.3', null, 'devDependency', 'up-to-date', 18);
