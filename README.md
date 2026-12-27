@@ -47,6 +47,36 @@ After an intended API change, refresh the contract:
 ./mvnw test -Dtest=OpenApiContractTest -DargLine=-Dopenapi.update=true
 ```
 
+## Deployment
+
+PostgreSQL runs on Neon and the API on Railway, both on free plans. Both sleep when idle, so the first request after a quiet period is slower.
+
+### Database
+
+1. Create a Neon project with PostgreSQL 18 in AWS US East 1, near the Railway region and the frontend's Vercel functions.
+2. Copy `.env.example` to `.env.neon` (git-ignored). Use the direct host, without `-pooler`, for both URLs: `jdbc:postgresql://<host>/<database>?sslmode=require`.
+3. As the owner, create `list_page_reader` with the SQL in `database/init/create-reader-role.sh`. Neon rejects weak passwords.
+4. Apply the migrations:
+
+```bash
+set -a; . ./.env.neon; set +a
+./mvnw flyway:migrate
+```
+
+This needs outbound access to port 5432, which some networks block.
+
+### API
+
+1. Create an empty Railway service in US East. Enable Serverless and set the health check path to `/actuator/health`.
+2. Set only `SPRING_DATASOURCE_URL`, `SPRING_DATASOURCE_USERNAME` and `SPRING_DATASOURCE_PASSWORD`. Never add the `FLYWAY_*` values.
+3. Deploy the working tree. Railway builds the `Dockerfile` and provides `PORT`:
+
+```bash
+railway up
+```
+
+Run new migrations before deploying code that needs them. Hikari keeps no idle connections, because an open connection would keep both services awake and use up the free quota.
+
 ## Database accounts
 
 | Account | Used by | Access |
