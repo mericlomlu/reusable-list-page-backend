@@ -54,7 +54,9 @@ PostgreSQL runs on Neon and the API on Railway, both on free plans. Both sleep w
 ### Database
 
 1. Create a Neon project with PostgreSQL 18 in AWS US East 1, near the Railway region and the frontend's Vercel functions.
-2. Copy `.env.example` to `.env.neon` (git-ignored). Use the direct host, without `-pooler`, for both URLs: `jdbc:postgresql://<host>/<database>?sslmode=require`.
+2. Copy `.env.example` to `.env.neon` (git-ignored). Use this form for both URLs: `jdbc:postgresql://<host>/<database>?sslmode=verify-full&sslfactory=org.postgresql.ssl.DefaultJavaSSLFactory`. Put the URLs in double quotes, because the shell would cut them at the `&`.
+   - Use the direct host, without `-pooler`. The pooled host rejects the `statement_timeout` option that the API sends when it connects.
+   - `sslfactory` makes the driver check the certificate against Java's trusted certificates. Without it, `verify-full` looks for a local `root.crt` file.
 3. As the owner, create `list_page_reader` with the SQL in `database/init/create-reader-role.sh`. Neon rejects weak passwords.
 4. Apply the migrations:
 
@@ -79,6 +81,8 @@ railway up
 
 Run new migrations before deploying code that needs them. Hikari keeps no idle connections, because an open connection would keep both services awake and use up the free quota.
 
+Do not point an uptime monitor at the API. Every request wakes Railway, and `/actuator/health` also wakes Neon.
+
 ### Measured behavior
 
 Measured on 2026-12-28 from outside Railway, over three rounds that each waited for the API to sleep. Railway ran on its trial, with a 1 GB memory limit.
@@ -90,7 +94,7 @@ Measured on 2026-12-28 from outside Railway, over three rounds that each waited 
 | Response while awake | 0.27 to 0.34 seconds |
 | Memory | 303 to 324 MB, 357 MB after light load |
 
-The frontend gives up after 45 seconds. Railway documents that the first request to a sleeping service may return a 502.
+The frontend gives up after 45 seconds. Railway documents that the first request to a sleeping service may return a 502, so the frontend retries a 502 once.
 
 The Free plan's 0.5 GB memory limit has not been tested on Railway. In local Docker with a 512 MB limit, memory stayed near 330 MB with 250 concurrent clients.
 
