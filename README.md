@@ -79,16 +79,18 @@ Run new migrations before deploying code that needs them. Hikari keeps no idle c
 
 ### Measured behavior
 
-Measured on 2026-12-27 from outside Railway, over three rounds that each waited for both services to sleep. Railway ran on its trial, with a 1 GB memory limit.
+Measured on 2026-12-28 from outside Railway, over three rounds that each waited for the API to sleep. Railway ran on its trial, with a 1 GB memory limit.
 
 | Measurement | Result |
 | --- | --- |
 | Railway goes to sleep | About 6 minutes after the last request |
-| First response, both services asleep | 10.0 to 11.9 seconds, no 502 |
-| Response while awake | 0.33 to 0.45 seconds |
-| Memory | 310 to 340 MB |
+| First response after sleep | 7.1 to 9.4 seconds, no 502 |
+| Response while awake | 0.27 to 0.34 seconds |
+| Memory | 303 to 324 MB, 357 MB after light load |
 
-The frontend gives up after 45 seconds. Railway documents that the first request to a sleeping service may return a 502. The Free plan's 0.5 GB memory limit has not been tested on Railway.
+The frontend gives up after 45 seconds. Railway documents that the first request to a sleeping service may return a 502.
+
+The Free plan's 0.5 GB memory limit has not been tested on Railway. In local Docker with a 512 MB limit, memory stayed near 330 MB with 250 concurrent clients.
 
 ## Database accounts
 
