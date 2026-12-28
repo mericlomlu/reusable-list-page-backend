@@ -12,7 +12,7 @@ A modular monolith. Each list lives in its own package under `com.mericlomlu.lis
 
 `GET /api/v1/{components|issues|deployments|packages}` returns `{ "records": [], "total": 0, "page": 1 }`.
 
-Every list accepts `search`, `sort`, `page` and `pageSize`, plus its own filters. A page past the end returns the last page. Invalid values return `400` with a problem detail body.
+Every list accepts `search`, `sort`, `page` and `pageSize`, plus its own filters. A page past the end returns the last page. Invalid values return `400` and an unavailable database returns `503`, both with a problem detail body.
 
 - Swagger UI: `/swagger`
 - Contract: [`openapi.json`](openapi.json), checked against the running API by `OpenApiContractTest`
