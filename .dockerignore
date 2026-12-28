@@ -4,3 +4,4 @@ target
 .env.*
 .idea
 src/test
+**/.DS_Store
