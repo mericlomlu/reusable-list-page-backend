@@ -98,6 +98,16 @@
                 }
               }
             }
+          },
+          "400" : {
+            "description" : "Bad Request",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ProblemDetail"
+                }
+              }
+            }
           }
         }
       }
@@ -159,7 +169,8 @@
             "type" : "array",
             "default" : [ ],
             "items" : {
-              "type" : "string"
+              "type" : "string",
+              "pattern" : "[^\\x00]*"
             }
           }
         }, {
@@ -214,6 +225,16 @@
                 }
               }
             }
+          },
+          "400" : {
+            "description" : "Bad Request",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ProblemDetail"
+                }
+              }
+            }
           }
         }
       }
@@ -263,7 +284,8 @@
             "type" : "array",
             "default" : [ ],
             "items" : {
-              "type" : "string"
+              "type" : "string",
+              "pattern" : "[^\\x00]*"
             }
           }
         }, {
@@ -323,6 +345,16 @@
               "application/json" : {
                 "schema" : {
                   "$ref" : "#/components/schemas/PageResultDeploymentRecord"
+                }
+              }
+            }
+          },
+          "400" : {
+            "description" : "Bad Request",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ProblemDetail"
                 }
               }
             }
@@ -428,6 +460,16 @@
               "application/json" : {
                 "schema" : {
                   "$ref" : "#/components/schemas/PageResultComponentRecord"
+                }
+              }
+            }
+          },
+          "400" : {
+            "description" : "Bad Request",
+            "content" : {
+              "application/problem+json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ProblemDetail"
                 }
               }
             }

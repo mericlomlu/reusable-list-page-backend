@@ -30,7 +30,7 @@ class IssueController {
       @RequestParam(defaultValue = "") List<IssueStatus> status,
       @RequestParam(defaultValue = "") List<IssuePriority> priority,
       @RequestParam(defaultValue = "") List<IssueLabel> label,
-      @RequestParam(defaultValue = "") List<String> assignee,
+      @RequestParam(defaultValue = "") List<@Pattern(regexp = "[^\\x00]*") String> assignee,
       @RequestParam(defaultValue = "updated") IssueSort sort,
       @RequestParam(defaultValue = "1") @Min(1) @Max(1_000_000) int page,
       @RequestParam(defaultValue = "8") @Min(1) @Max(100) int pageSize) {
