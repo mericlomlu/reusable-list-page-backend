@@ -20,7 +20,6 @@ spring:
 server:
   port: ${PORT:8080}
   shutdown: graceful
-  max-http-request-header-size: 32KB
   tomcat:
     threads:
       max: 20
