@@ -8,10 +8,11 @@ spring:
       minimum-idle: 0
       maximum-pool-size: 5
       idle-timeout: 10000
-      connection-timeout: 30000
+      connection-timeout: 15000
       read-only: true
       data-source-properties:
         socketTimeout: 15
+        options: -c statement_timeout=5000
   mvc:
     problemdetails:
       enabled: true
