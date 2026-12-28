@@ -100,3 +100,7 @@ The Free plan's 0.5 GB memory limit has not been tested on Railway. In local Doc
 | `list_page_reader` | The API | `select` on the list tables only |
 
 The API never receives the owner credentials. `list_page_reader` must exist before the first migration; create it with SQL as in `database/init/create-reader-role.sh`, because roles made in the Neon console get broader rights.
+
+## License
+
+[MIT](LICENSE)
