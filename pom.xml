@@ -14,6 +14,19 @@
   <artifactId>reusable-list-page-backend</artifactId>
   <version>0.1.0-SNAPSHOT</version>
   <name>Reusable List Page Backend</name>
+  <description>Read-only Spring Boot API behind list.mericlomlu.com</description>
+  <url>https://github.com/mericlomlu/reusable-list-page-backend</url>
+
+  <licenses>
+    <license>
+      <name>MIT</name>
+      <url>https://opensource.org/license/mit</url>
+    </license>
+  </licenses>
+
+  <scm>
+    <url>https://github.com/mericlomlu/reusable-list-page-backend</url>
+  </scm>
 
   <properties>
     <java.version>25</java.version>
