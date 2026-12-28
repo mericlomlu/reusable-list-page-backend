@@ -1,5 +1,6 @@
 package com.mericlomlu.listpage;
 
+import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
 import java.util.UUID;
@@ -21,6 +22,11 @@ final class TestDatabase {
 
   static String readerPassword() {
     return READER_PASSWORD;
+  }
+
+  static Connection ownerConnection() throws SQLException {
+    return DriverManager.getConnection(
+        POSTGRES.getJdbcUrl(), POSTGRES.getUsername(), POSTGRES.getPassword());
   }
 
   private static PostgreSQLContainer start() {

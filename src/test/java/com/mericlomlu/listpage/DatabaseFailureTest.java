@@ -18,5 +18,15 @@ class DatabaseFailureTest extends ApiIntegrationTest {
 
     assertThat(response.statusCode()).isEqualTo(503);
     assertThat(response.headers().firstValue("Content-Type")).hasValue("application/problem+json");
+    assertThat(JSON.readTree(response.body()))
+        .isEqualTo(
+            JSON.readTree(
+                """
+                {
+                  "title": "Service Unavailable",
+                  "status": 503,
+                  "detail": "The database is temporarily unavailable."
+                }
+                """));
   }
 }
