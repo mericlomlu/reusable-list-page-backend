@@ -15,12 +15,17 @@ class RequestHandlingTest extends ApiIntegrationTest {
         "/api/v1/components?category=unknown",
         "/api/v1/components?page=0",
         "/api/v1/components?page=abc",
+        "/api/v1/components?page=1000001",
+        "/api/v1/components?pageSize=0",
         "/api/v1/components?pageSize=101",
         "/api/v1/components?search=%00",
         "/api/v1/issues?status=unknown",
+        "/api/v1/issues?search=%00",
         "/api/v1/issues?assignee=a%00b",
         "/api/v1/deployments?dateRange=1y",
+        "/api/v1/deployments?search=%00",
         "/api/v1/deployments?branch=a%00b",
+        "/api/v1/packages?search=%00",
         "/api/v1/packages?updateStatus=unknown"
       })
   void invalidParametersAreRejected(String path) throws Exception {
