@@ -1,6 +1,6 @@
 # Reusable List Page Backend
 
-Read-only API behind [list.mericlomlu.com](https://list.mericlomlu.com). It serves four lists of synthetic showcase data: Components, Issues, Deployments and Packages.
+Read-only API behind [list.mericlomlu.com](https://list.mericlomlu.com). It serves four lists of synthetic showcase data: Components, Issues, Deployments and Packages. The Next.js frontend is in [reusable-list-page-architecture](https://github.com/mericlomlu/reusable-list-page-architecture).
 
 Java 25, Spring Boot, PostgreSQL, Flyway, plain SQL through `JdbcClient`.
 
@@ -69,9 +69,11 @@ This needs outbound access to port 5432, which some networks block.
 
 1. Create an empty Railway service in US East. Enable Serverless and set the health check path to `/actuator/health`.
 2. Set only `SPRING_DATASOURCE_URL`, `SPRING_DATASOURCE_USERNAME` and `SPRING_DATASOURCE_PASSWORD`. Never add the `FLYWAY_*` values.
-3. Deploy the working tree. Railway builds the `Dockerfile` and provides `PORT`:
+3. Deploy. `railway up` uploads the local files, not a commit from GitHub, so check out an up-to-date `main` without local changes first. Railway builds the `Dockerfile` and provides `PORT`:
 
 ```bash
+git switch main
+git pull --ff-only
 railway up
 ```
 
