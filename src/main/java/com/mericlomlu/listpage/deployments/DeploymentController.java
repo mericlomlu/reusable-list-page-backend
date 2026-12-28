@@ -29,7 +29,7 @@ class DeploymentController {
       @RequestParam(defaultValue = "") @Pattern(regexp = "[^\\x00]*") String search,
       @RequestParam(defaultValue = "") List<DeploymentStatus> status,
       @RequestParam(defaultValue = "") List<DeploymentEnvironment> environment,
-      @RequestParam(defaultValue = "") List<String> branch,
+      @RequestParam(defaultValue = "") List<@Pattern(regexp = "[^\\x00]*") String> branch,
       @RequestParam(required = false) DeploymentDateRange dateRange,
       @RequestParam(defaultValue = "newest") DeploymentSort sort,
       @RequestParam(defaultValue = "1") @Min(1) @Max(1_000_000) int page,
