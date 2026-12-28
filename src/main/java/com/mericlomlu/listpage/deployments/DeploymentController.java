@@ -6,6 +6,7 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.Size;
 import java.util.List;
 import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -26,10 +27,12 @@ class DeploymentController {
 
   @GetMapping
   PageResult<DeploymentRecord> listDeployments(
-      @RequestParam(defaultValue = "") @Pattern(regexp = "[^\\x00]*") String search,
+      @RequestParam(defaultValue = "") @Size(max = 200) @Pattern(regexp = "[^\\x00]*")
+          String search,
       @RequestParam(defaultValue = "") List<DeploymentStatus> status,
       @RequestParam(defaultValue = "") List<DeploymentEnvironment> environment,
-      @RequestParam(defaultValue = "") List<@Pattern(regexp = "[^\\x00]*") String> branch,
+      @RequestParam(defaultValue = "")
+          List<@Size(max = 200) @Pattern(regexp = "[^\\x00]*") String> branch,
       @RequestParam(required = false) DeploymentDateRange dateRange,
       @RequestParam(defaultValue = "newest") DeploymentSort sort,
       @RequestParam(defaultValue = "1") @Min(1) @Max(1_000_000) int page,

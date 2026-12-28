@@ -31,6 +31,21 @@ class RequestHandlingTest extends ApiIntegrationTest {
   }
 
   @ParameterizedTest
+  @ValueSource(
+      strings = {
+        "/api/v1/components?search=",
+        "/api/v1/issues?search=",
+        "/api/v1/issues?assignee=",
+        "/api/v1/deployments?search=",
+        "/api/v1/deployments?branch=",
+        "/api/v1/packages?search="
+      })
+  void textIsLimitedTo200Characters(String path) throws Exception {
+    assertThat(send("GET", path + "a".repeat(200)).statusCode()).isEqualTo(200);
+    assertThat(send("GET", path + "a".repeat(201)).statusCode()).isEqualTo(400);
+  }
+
+  @ParameterizedTest
   @ValueSource(strings = {"POST", "PUT", "PATCH", "DELETE"})
   void writesAreNotAllowed(String method) throws Exception {
     assertThat(send(method, "/api/v1/issues").statusCode()).isEqualTo(405);
