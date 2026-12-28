@@ -57,7 +57,13 @@ PostgreSQL runs on Neon and the API on Railway, both on free plans. Both sleep w
 2. Copy `.env.example` to `.env.neon` (git-ignored). Use this form for both URLs: `jdbc:postgresql://<host>/<database>?sslmode=verify-full&sslfactory=org.postgresql.ssl.DefaultJavaSSLFactory`. Put the URLs in double quotes, because the shell would cut them at the `&`.
    - Use the direct host, without `-pooler`. The pooled host rejects the `statement_timeout` option that the API sends when it connects.
    - `sslfactory` makes the driver check the certificate against Java's trusted certificates. Without it, `verify-full` looks for a local `root.crt` file.
-3. As the owner, create `list_page_reader` with the SQL in `database/init/create-reader-role.sh`. Neon rejects weak passwords.
+3. As the owner, create the API's read-only account. Neon rejects weak passwords:
+
+```sql
+create role list_page_reader login password '<strong password>';
+alter role list_page_reader set default_transaction_read_only = on;
+```
+
 4. Apply the migrations:
 
 ```bash
@@ -105,7 +111,7 @@ The Free plan's 0.5 GB memory limit has not been tested on Railway. In local Doc
 | Owner | Flyway, run by hand | Schema and seed data |
 | `list_page_reader` | The API | `select` on the list tables only |
 
-The API never receives the owner credentials. `list_page_reader` must exist before the first migration; create it with SQL as in `database/init/create-reader-role.sh`, because roles made in the Neon console get broader rights.
+The API never receives the owner credentials. `list_page_reader` must exist before the first migration; create it with SQL as described under [Database](#database), because roles made in the Neon console get broader rights.
 
 ## License
 
